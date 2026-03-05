@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Thinking Techniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;1,7..72,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --cream: #ede7d5;
+    --amber: #c8870a;
+    --rust: #b84a1e;
+    --sage: #4a6741;
+    --slate: #3d4f5c;
+    --gold: #e8a820;
+    --light-rule: rgba(26,18,8,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Literata', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 2rem 3rem 1.5rem;
+    position: relative;
+    background: var(--cream);
+  }
+
+  .masthead-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .masthead h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .masthead-sub {
+    font-family: 'Literata', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--slate);
+    margin-top: 0.75rem;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+
+  .masthead-rule {
+    height: 1px;
+    background: var(--ink);
+    margin: 1.2rem 0 0.6rem;
+  }
+
+  .nav-strip {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+  }
+
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    cursor: pointer;
+    background: var(--ink);
+    color: var(--paper);
+    transition: all 0.15s ease;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--amber);
+    color: var(--ink);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: calc(100vh - 180px);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    border-right: 1px solid var(--light-rule);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 180px);
+    overflow-y: auto;
+    background: var(--cream);
+  }
+
+  .sidebar-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    padding: 0 1.5rem;
+    margin-bottom: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .sidebar-section-label:first-child { margin-top: 0; }
+
+  .technique-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+
+  .technique-item:hover {
+    background: rgba(200,135,10,0.08);
+    border-left-color: var(--amber);
+  }
+
+  .technique-item.active {
+    background: rgba(200,135,10,0.14);
+    border-left-color: var(--rust);
+  }
+
+  .technique-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .technique-item-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  /* Main content */
+  .main {
+    padding: 2.5rem 3rem;
+    max-width: 780px;
+  }
+
+  .technique-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--light-rule);
+    animation: fadeSlide 0.3s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .technique-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(26,18,8,0.06);
+    line-height: 1;
+    float: right;
+    margin-left: 1rem;
+  }
+
+  .technique-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+
+  .technique-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    clear: none;
+  }
+
+  .technique-tagline {
+    font-family: 'Literata', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--slate);
+    line-height: 1.55;
+    border-left: 3px solid var(--amber);
+    padding-left: 1rem;
+    margin-top: 1rem;
+  }
+
+  .technique-body {
+    animation: fadeSlide 0.35s ease 0.05s both;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.6rem;
+    margin-top: 2rem;
+    display: block;
+  }
+
+  .body-text {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #2a2010;
+  }
+
+  .step-list {
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+
+  .step-list li {
+    display: flex;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--light-rule);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--amber);
+    min-width: 2rem;
+    padding-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .example-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem 1.75rem;
+    margin-top: 0.75rem;
+    position: relative;
+  }
+
+  .example-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--gold);
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    opacity: 0.4;
+  }
+
+  .example-box p {
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    padding-top: 1rem;
+  }
+
+  .example-box .example-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-top: 0.75rem;
+    font-style: normal;
+  }
+
+  /* Try it widget */
+  .try-it {
+    background: rgba(200,135,10,0.08);
+    border: 1px solid rgba(200,135,10,0.25);
+    padding: 1.5rem 1.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .try-it-prompt {
+    font-family: 'Literata', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--slate);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .try-it textarea, .try-it input {
+    width: 100%;
+    border: 1px solid var(--light-rule);
+    background: var(--paper);
+    padding: 0.75rem 1rem;
+    font-family: 'Literata', serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border 0.15s;
+  }
+
+  .try-it textarea:focus, .try-it input:focus {
+    border-color: var(--amber);
+  }
+
+  .try-btn {
+    margin-top: 0.75rem;
+    padding: 0.6rem 1.4rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .try-btn:hover { background: var(--rust); }
+
+  .try-output {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--cream);
+    border-left: 3px solid var(--sage);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    display: none;
+    animation: fadeSlide 0.25s ease;
+  }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--light-rule);
+    margin-top: 0.75rem;
+    border: 1px solid var(--light-rule);
+  }
+
+  .challenge-card {
+    background: var(--paper);
+    padding: 1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .challenge-card:hover { background: rgba(200,135,10,0.08); }
+
+  .challenge-card.flipped { background: var(--cream); }
+
+  .challenge-card-q {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .challenge-card-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .challenge-card-answer {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--slate);
+    margin-top: 0.5rem;
+    display: none;
+    line-height: 1.5;
+  }
+
+  .challenge-card.flipped .challenge-card-answer { display: block; }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--light-rule);
+    background: var(--cream);
+    color: var(--slate);
+    cursor: default;
+    transition: all 0.15s;
+  }
+
+  .tag:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+    background: rgba(200,135,10,0.06);
+  }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; overflow: visible; display: flex; flex-wrap: wrap; padding: 0.5rem; gap: 0; }
+    .technique-item { width: auto; padding: 0.5rem 0.8rem; border-left: none; border-bottom: 2px solid transparent; }
+    .technique-item.active { border-left: none; border-bottom-color: var(--rust); }
+    .sidebar-section-label { display: none; }
+    .main { padding: 1.5rem; }
+    .masthead { padding: 1.5rem; }
+    .challenge-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-label">A Field Guide to</div>
+  <h1>The Art of<br><em>Creative Thinking</em></h1>
+  <div class="masthead-rule"></div>
+  <div class="masthead-sub">Seven proven techniques for generating ideas, solving problems, and thinking beyond the obvious. Each one is interactive — try them out.</div>
+</div>
+
+<div class="nav-strip" id="navStrip">
+  <button class="nav-btn active" onclick="filterCategory('all')">All Techniques</button>
+  <button class="nav-btn" onclick="filterCategory('diverge')">Diverge</button>
+  <button class="nav-btn" onclick="filterCategory('reframe')">Reframe</button>
+  <button class="nav-btn" onclick="filterCategory('connect')">Connect</button>
+  <button class="nav-btn" onclick="filterCategory('constrain')">Constrain</button>
+</div>
+
+<div class="layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="main" id="mainContent"></div>
+</div>
+
+<script>
+const techniques = [
+  {
+    id: 0,
+    name: "Brainstorming",
+    shortName: "Brainstorming",
+    tag: "Classic · Diverge",
+    category: "diverge",
+    number: "01",
+    tagline: "The original quantity-over-quality method. Suspend judgment, generate freely, then curate ruthlessly.",
+    description: "Brainstorming works by separating the generative phase from the evaluative phase. When we try to do both simultaneously, our inner critic kills ideas before they can be explored. The rules are simple but demanding: generate freely, defer all judgment, build on others' ideas, and go for volume.",
+    steps: [
+      { num: "01", text: "Define the challenge clearly — not too broad, not too narrow." },
+      { num: "02", text: "Set a timer (10–20 min) and generate as many ideas as possible without judging." },
+      { num: "03", text: "Write everything down. Weird ideas often unlock good ones." },
+      { num: "04", text: "Only after the timer, cluster similar ideas and identify the most promising." },
+    ],
+    example: "A packaging startup used brainstorming to solve the problem of excessive plastic waste. After 15 minutes and 60+ ideas — including edible packaging and packaging made of seeds — they landed on a dissolvable film that eventually became a product.",
+    exampleLabel: "Real-world application",
+    tryPrompt: "What problem do you want to brainstorm? Enter it below and we'll give you 5 unexpected directions to explore.",
+    tryType: "brainstorm",
+    tags: ["Ideation", "Group", "Fluency", "Quantity", "Open-ended"],
+    cards: [
+      { q: "Warming up", front: "What if you had to solve this problem using only things in your room right now?", answer: "Constraints spark creativity. List what you have. What does that suggest?" },
+      { q: "Go wild", front: "Name your most absurd possible solution.", answer: "Often the absurd answer contains a seed of something brilliant once grounded." },
+      { q: "Reverse it", front: "How could you make the problem worse?", answer: "Reversing the goal reveals what's really important — then invert those." },
+      { q: "Volume drill", front: "You have 2 minutes. List 10 more ideas — no matter how bad.", answer: "Constraint forces momentum. Ideas 8–10 are often the freshest." },
+    ]
+  },
+  {
+    id: 1,
+    name: "SCAMPER",
+    shortName: "SCAMPER",
+    tag: "Structured · Diverge",
+    category: "diverge",
+    number: "02",
+    tagline: "A structured checklist that forces you to look at any idea from seven transformative angles.",
+    description: "SCAMPER is an acronym: Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate, Reverse/Rearrange. It's a systematic way to generate variations on an existing idea or product. Rather than starting from scratch, you interrogate what already exists.",
+    steps: [
+      { num: "S", text: "Substitute — What can be swapped for something else? Material, person, process?" },
+      { num: "C", text: "Combine — What can be merged? Two ideas, two functions, two audiences?" },
+      { num: "A", text: "Adapt — What could be borrowed or adjusted from something entirely different?" },
+      { num: "M", text: "Modify / Magnify — What can be exaggerated, enlarged, altered in shape or quality?" },
+      { num: "P", text: "Put to other uses — What other contexts, audiences, or purposes could this serve?" },
+      { num: "E", text: "Eliminate — What can be removed, simplified, or reduced to its essence?" },
+      { num: "R", text: "Reverse / Rearrange — What if you flipped the order, perspective, or assumption?" },
+    ],
+    example: "A coffee company applied SCAMPER to their cup: Substitute (paper for plant-based fiber) · Combine (cup + sleeve into one piece) · Eliminate (the lid) · Put to other uses (cup becomes a planter after use). Each angle generated a distinct product innovation.",
+    exampleLabel: "SCAMPER in action",
+    tryPrompt: "Enter any product, idea, or process and we'll apply a random SCAMPER lens to it.",
+    tryType: "scamper",
+    tags: ["Structured", "Checklist", "Modification", "Product design", "Solo"],
+    cards: [
+      { q: "Substitute", front: "What's a core assumption in your idea? What if you replaced it entirely?", answer: "The replacement doesn't need to be 'better' yet — just different. Different reveals structure." },
+      { q: "Eliminate", front: "What's the one thing you could remove that would terrify you most?", answer: "The scariest elimination often points to over-reliance or hidden complexity." },
+      { q: "Reverse", front: "What if the user became the product, and the product became the user?", answer: "Role reversal is one of the most disruptive reframes in innovation history." },
+      { q: "Combine", front: "What totally unrelated industry solves a similar problem? How could you combine approaches?", answer: "Cross-industry combination is how most genuine breakthroughs happen." },
+    ]
+  },
+  {
+    id: 2,
+    name: "Six Thinking Hats",
+    shortName: "Six Hats",
+    tag: "Perspective · Reframe",
+    category: "reframe",
+    number: "03",
+    tagline: "De Bono's classic framework — wear a different 'hat' to think from deliberately different angles.",
+    description: "Edward de Bono's Six Thinking Hats forces teams to consider a problem from six distinct perspectives, one at a time. This prevents groupthink, draws out quiet voices, and stops debate from becoming ego-driven. Each hat has a color and a mode of thinking it unlocks.",
+    steps: [
+      { num: "⚪", text: "White Hat — Facts only. What data do we have? What's missing? No opinions." },
+      { num: "🔴", text: "Red Hat — Pure emotion and intuition. What do we feel about this? No justification required." },
+      { num: "⚫", text: "Black Hat — Critical caution. What could go wrong? What are the risks and weaknesses?" },
+      { num: "🟡", text: "Yellow Hat — Optimism and value. What are the benefits? Why could this work?" },
+      { num: "🟢", text: "Green Hat — Creativity and alternatives. What are new possibilities? Wild ideas welcome." },
+      { num: "🔵", text: "Blue Hat — Process control. What are we doing? What should we do next?" },
+    ],
+    example: "A product team used Six Hats before launching a new feature. The Black Hat session revealed a security vulnerability no one had mentioned (social pressure had suppressed it). The Red Hat session revealed widespread team anxiety about the timeline. Both changed the launch plan.",
+    exampleLabel: "Team decision-making",
+    tryPrompt: "Describe a decision you're weighing. We'll prompt you through one Hat at a time.",
+    tryType: "hats",
+    tags: ["Perspective-taking", "Group", "Decision-making", "Structured", "de Bono"],
+    cards: [
+      { q: "White Hat", front: "What do you know for certain about this situation — as pure fact, with no spin?", answer: "Separate what is true from what you think or feel. Write only verifiable statements." },
+      { q: "Black Hat", front: "What's your deepest worry about this? If it failed, why would it fail?", answer: "The black hat protects by surfacing risks early, before commitment." },
+      { q: "Yellow Hat", front: "What's the single best possible outcome if this goes perfectly?", answer: "Articulating the best case gives energy and direction to the effort." },
+      { q: "Green Hat", front: "Name a solution so crazy it couldn't possibly work. Now: what small part of it could?", answer: "Green thinking extracts seeds from absurdity — that's its real power." },
+    ]
+  },
+  {
+    id: 3,
+    name: "Reverse Thinking",
+    shortName: "Reverse Thinking",
+    tag: "Inversion · Reframe",
+    category: "reframe",
+    number: "04",
+    tagline: "Invert the problem. Ask what would guarantee failure — then flip it into a blueprint for success.",
+    description: "Popularized by Charlie Munger and rooted in the mathematical technique of proof-by-contradiction, reverse thinking asks: instead of 'how do I achieve X?', ask 'how would I guarantee NOT achieving X?' The answers often reveal the real obstacles hiding beneath the surface, and the inverted list becomes an action plan.",
+    steps: [
+      { num: "01", text: "Write your goal at the top of a page." },
+      { num: "02", text: "Invert it: 'How would I make absolutely certain I fail at this?'" },
+      { num: "03", text: "Brainstorm 10+ ways to guarantee failure — be specific and honest." },
+      { num: "04", text: "Flip each one: if 'doing X causes failure,' then 'not doing X helps success.'" },
+      { num: "05", text: "Use the flipped list as a counterintuitive action plan." },
+    ],
+    example: "A founder asked: 'How would I guarantee my startup fails?' Answers: ignore customers, hire for credentials not values, never talk to investors until desperate. Inverted: talk to 5 customers per week, hire for cultural fit, build investor relations early. This became their operating principles.",
+    exampleLabel: "Startup planning",
+    tryPrompt: "What's a goal you're working toward? We'll help you invert it to reveal hidden obstacles.",
+    tryType: "reverse",
+    tags: ["Inversion", "Munger", "Problem-solving", "Obstacles", "Solo"],
+    cards: [
+      { q: "Invert", front: "How would you guarantee failing at your most important current goal?", answer: "Each specific failure mode, when inverted, becomes a concrete success tactic." },
+      { q: "Blind spots", front: "What are you not doing that would obviously worsen the problem?", answer: "Omission is often the real cause of failure, not commission." },
+      { q: "Assumptions", front: "What do you assume is true that, if wrong, would change everything?", answer: "Test your most expensive assumptions first — they're the hidden risks." },
+      { q: "Devil's advocate", front: "Make the strongest possible case against your own plan.", answer: "Stress-testing your own position builds a more resilient plan." },
+    ]
+  },
+  {
+    id: 4,
+    name: "Analogical Thinking",
+    shortName: "Analogical Thinking",
+    tag: "Connection · Connect",
+    category: "connect",
+    number: "05",
+    tagline: "Borrow solutions from nature, history, or other fields and translate them into your context.",
+    description: "Analogical thinking finds structural similarities between different domains. When you're stuck on a problem in your field, the solution may already exist — solved by evolution, architecture, music, military history, or any other domain. The technique transfers the logic, not the surface.",
+    steps: [
+      { num: "01", text: "Define the core structure of your problem (e.g., 'I need to distribute X to many Y without bottlenecks')." },
+      { num: "02", text: "Find analogous systems in other domains that solve the same structural problem." },
+      { num: "03", text: "Study how the analogous domain solved it — in detail." },
+      { num: "04", text: "Extract the principles and translate them into your context." },
+    ],
+    example: "IDEO designers studying hospital emergency room efficiency used analogies from Formula 1 pit stops. Both involve multiple specialists working rapidly in a small space with high stakes. The pit crew choreography principles — pre-positioned tools, designated roles, rehearsed handoffs — transformed ER patient intake.",
+    exampleLabel: "IDEO's hospital redesign",
+    tryPrompt: "Describe your challenge. We'll suggest three unexpected analogies from other domains.",
+    tryType: "analogy",
+    tags: ["Cross-domain", "Nature", "Biomimicry", "Transfer", "Pattern-matching"],
+    cards: [
+      { q: "Nature", front: "How does nature solve a version of your problem? (Evolution, ecosystems, organisms)", answer: "3.8 billion years of R&D with no budget overruns — nature's solutions are proven." },
+      { q: "History", front: "Has this problem already been solved by a civilization, army, or movement?", answer: "Historical analogies give you both the solution and the cautionary failure modes." },
+      { q: "Opposite field", front: "Pick a field with nothing in common with yours. How would they approach this?", answer: "A musician's approach to a logistics problem, or an architect's to a social issue — produces genuinely new frames." },
+      { q: "Scale", front: "How is this problem solved at microscopic scale? At planetary scale?", answer: "Changing the scale of analysis reveals structural solutions invisible at your default scale." },
+    ]
+  },
+  {
+    id: 5,
+    name: "Mind Mapping",
+    shortName: "Mind Mapping",
+    tag: "Visual · Connect",
+    category: "connect",
+    number: "06",
+    tagline: "A nonlinear web of associations that mirrors how the brain actually stores ideas — and reveals surprising links.",
+    description: "Mind mapping, developed by Tony Buzan, radiates associations outward from a central concept. Unlike linear note-taking, it encourages non-hierarchical connections and uses spatial reasoning. The act of drawing connections often reveals relationships invisible in prose.",
+    steps: [
+      { num: "01", text: "Write the central concept in the middle of a large page and circle it." },
+      { num: "02", text: "Draw branches for the main themes or aspects — use single words or short phrases." },
+      { num: "03", text: "From each branch, draw sub-branches for associations, examples, questions." },
+      { num: "04", text: "Use color, images, and symbols — the brain encodes these more deeply than text alone." },
+      { num: "05", text: "Look for unexpected connections between branches on opposite sides of the map." },
+    ],
+    example: "A novelist used mind mapping to plan a novel. The central concept was 'belonging.' Branches: identity, family, geography, language, exclusion. Under 'exclusion,' she found a connection to 'language' that became the book's central metaphor — something she'd never found through outline writing.",
+    exampleLabel: "Creative writing",
+    tryPrompt: "Enter a concept and we'll generate a starter mind map structure for you to develop.",
+    tryType: "mindmap",
+    tags: ["Visual", "Nonlinear", "Buzan", "Association", "Spatial"],
+    cards: [
+      { q: "Center", front: "What's the single word at the heart of your current challenge?", answer: "Choosing one word forces clarity. If you can't choose, you don't yet understand the real problem." },
+      { q: "Unexpected branch", front: "What's the most unlikely branch that could extend from your central idea?", answer: "The unexpected branch is where creative breakthroughs hide — follow it further than feels comfortable." },
+      { q: "Cross-links", front: "Pick two branches that seem unrelated. How might they connect?", answer: "Cross-links are where the map's real insight lives — they surface non-obvious relationships." },
+      { q: "Questions", front: "Add a branch that only contains questions — no answers. What do you not know?", answer: "Mapping ignorance is as valuable as mapping knowledge. It defines where to look next." },
+    ]
+  },
+  {
+    id: 6,
+    name: "Constraint-Based Thinking",
+    shortName: "Constraints",
+    tag: "Limitation · Constrain",
+    category: "constrain",
+    number: "07",
+    tagline: "Constraints are not the enemy of creativity — they are its engine. Limits force originality.",
+    description: "Counterintuitively, unlimited freedom often produces generic results. When Dr. Seuss was told to write a book using only 50 words, the result was 'Green Eggs and Ham' — one of the best-selling books in history. Constraints force you to abandon the obvious solutions and find better ones beneath.",
+    steps: [
+      { num: "01", text: "Identify your current constraints (time, budget, materials, audience, words)." },
+      { num: "02", text: "Artificially add more extreme constraints — halve the budget, halve the timeline." },
+      { num: "03", text: "Work within those constraints without exceptions. Notice what you invent." },
+      { num: "04", text: "Try the opposite: remove all constraints. What does the ideal solution look like? Then work backward to reality." },
+    ],
+    example: "Twitter's 140-character limit was seen as a crippling constraint. It became the product's defining feature — forcing a new form of communication, a new writing style, and a new kind of public discourse that no unlimited platform had produced.",
+    exampleLabel: "Twitter / the beauty of limits",
+    tryPrompt: "Describe your creative project. We'll apply three unusual constraints for you to work within.",
+    tryType: "constraint",
+    tags: ["Limits", "Rules", "Forced originality", "Scarcity", "Design"],
+    cards: [
+      { q: "Time", front: "If you had to solve this in 10 minutes — what would you do?", answer: "Speed constraints kill perfectionism and force commitment to a direction. It's often the real first step." },
+      { q: "Resource", front: "If you had zero budget, what would change about your approach?", answer: "Resourcelessness forces ingenuity. Almost every great scrappy solution was born from shortage." },
+      { q: "Audience", front: "How would you explain your idea to a 7-year-old? To a Nobel laureate?", answer: "Audience constraints test whether you actually understand what you're doing." },
+      { q: "Remove the obvious", front: "Name the most obvious solution. Now ban it completely. What's next?", answer: "The obvious solution is always available to everyone. Banning it forces differentiation." },
+    ]
+  }
+];
+
+let activeId = 0;
+let activeCategory = 'all';
+
+function filterCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderSidebar();
+  // Select first visible
+  const visible = techniques.filter(t => cat === 'all' || t.category === cat);
+  if (visible.length > 0 && !visible.find(t => t.id === activeId)) {
+    selectTechnique(visible[0].id);
+  } else {
+    renderMain(activeId);
+  }
+}
+
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const cats = activeCategory === 'all'
+    ? ['diverge', 'reframe', 'connect', 'constrain']
+    : [activeCategory];
+  const catLabels = { diverge: 'Generate', reframe: 'Reframe', connect: 'Connect', constrain: 'Constrain' };
+
+  let html = '';
+  cats.forEach(cat => {
+    const items = techniques.filter(t => t.category === cat);
+    if (!items.length) return;
+    html += `<div class="sidebar-section-label">${catLabels[cat]}</div>`;
+    items.forEach(t => {
+      html += `<button class="technique-item ${t.id === activeId ? 'active' : ''}" onclick="selectTechnique(${t.id})">
+        <span class="technique-item-name">${t.name}</span>
+        <span class="technique-item-tag">${t.tag}</span>
+      </button>`;
+    });
+  });
+  sidebar.innerHTML = html;
+}
+
+function selectTechnique(id) {
+  activeId = id;
+  renderSidebar();
+  renderMain(id);
+  document.getElementById('mainContent').scrollTop = 0;
+}
+
+const scamperVerbs = ['Substitute', 'Combine', 'Adapt', 'Modify', 'Put to other uses', 'Eliminate', 'Reverse'];
+const scamperPrompts = [
+  'What if you replaced the core material/medium/person with something completely different?',
+  'What if you merged this with another product, service, or idea to create something new?',
+  'What could you borrow or adjust from nature, history, or another industry?',
+  'What if you magnified one element to an extreme? What breaks? What becomes better?',
+  'Who else could use this? What other problem could it solve with minimal changes?',
+  'What if you stripped away 50% of the features/steps/cost — what\'s left?',
+  'What if you reversed the user flow entirely, or flipped the value proposition?'
+];
+
+function generateOutput(type, input) {
+  if (!input.trim()) return 'Please enter something above to get started.';
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  if (type === 'brainstorm') {
+    const directions = [
+      `<strong>Opposite approach:</strong> Instead of solving for ${input}, design it so people never encounter the problem.`,
+      `<strong>Nature analogy:</strong> How does an ecosystem or organism handle a similar challenge?`,
+      `<strong>10× scale:</strong> What if this problem affected 10 billion people? What solution emerges at that scale?`,
+      `<strong>Time inversion:</strong> What if you started at the end result and worked backward to today?`,
+      `<strong>Unexpected user:</strong> How would a child approach this? A geologist? A chef?`
+    ];
+    return directions.map((d, i) => `<div style="padding:0.5rem 0; border-bottom:1px solid var(--light-rule); font-size:0.9rem; line-height:1.6">${i+1}. ${d}</div>`).join('');
+  }
+  if (type === 'scamper') {
+    const i = Math.floor(Math.random() * 7);
+    return `<strong>SCAMPER Lens: ${scamperVerbs[i]}</strong><br><br>Applied to "<em>${input}</em>":<br><br>${scamperPrompts[i]}<br><br><em>Try to generate 5 specific variations using only this lens before moving to the next.</em>`;
+  }
+  if (type === 'hats') {
+    const hats = [['⚪ White', 'List only verifiable facts about this decision. What information is missing?'], ['🔴 Red', 'Ignore logic. What does your gut say? What emotion rises first?'], ['⚫ Black', 'What could go wrong? Name the three most dangerous risks.'], ['🟡 Yellow', 'What\'s genuinely exciting about this? Who benefits and how?'], ['🟢 Green', 'Throw out all assumptions. Generate three radically different approaches.'], ['🔵 Blue', 'What process should guide this decision? Who should be involved and when?']];
+    const h = rand(hats);
+    return `<strong>Put on the ${h[0]} Hat</strong><br><br>Topic: "<em>${input}</em>"<br><br>${h[1]}<br><br><em>Spend 5 minutes in only this mode before switching hats.</em>`;
+  }
+  if (type === 'reverse') {
+    return `<strong>Inversion exercise for: "${input}"</strong><br><br>Complete this sentence 5 times:<br><br><em>"I would guarantee I fail at this if I…"</em><br><br>Then flip each answer into a positive action. The resulting list is often more actionable than any goal-setting exercise.`;
+  }
+  if (type === 'analogy') {
+    const analogies = [
+      ['The immune system', 'It identifies threats (non-self), neutralizes them, and builds memory for future encounters — without central coordination.'],
+      ['Jazz improvisation', 'Musicians share a structure (chord changes) but generate infinite variation. The structure enables, not constrains, freedom.'],
+      ['Urban traffic flow', 'Cities manage millions of competing routes using signals, roundabouts, and emergent behavior — no single controller.']
+    ];
+    return analogies.map(a => `<div style="padding:0.6rem 0; border-bottom:1px solid var(--light-rule)"><strong>${a[0]}</strong><br><span style="font-size:0.88rem;color:var(--slate);font-style:italic">${a[1]}</span><br><span style="font-size:0.83rem;margin-top:0.3rem;display:block">→ How might this structural logic apply to: <em>${input}</em>?</span></div>`).join('');
+  }
+  if (type === 'mindmap') {
+    const branches = ['Causes', 'Consequences', 'Stakeholders', 'Analogies', 'Unknowns', 'Opportunities', 'Constraints'];
+    return `<strong>Starter map for: "${input}"</strong><br><br>Draw these as branches radiating outward, then add sub-branches:<br><br>` + branches.map((b, i) => `<div style="padding:0.3rem 0;font-size:0.9rem"><strong>${b}:</strong> <span style="color:var(--slate);font-style:italic">What are 3 things in this branch?</span></div>`).join('');
+  }
+  if (type === 'constraint') {
+    const constraints = [
+      'You can only use tools that existed before 1970.',
+      'Your solution must be explainable in a single sentence.',
+      'It must be free or cost less than $10.',
+      'It must work without electricity.',
+      'A 10-year-old must be able to implement it.'
+    ];
+    const picks = constraints.sort(() => Math.random() - 0.5).slice(0, 3);
+    return `<strong>Three constraints for: "${input}"</strong><br><br>` + picks.map((c, i) => `<div style="padding:0.5rem 0;border-bottom:1px solid var(--light-rule);font-size:0.9rem"><strong>Constraint ${i+1}:</strong> ${c}</div>`).join('') + `<br><em>Work within all three simultaneously. What's your best solution?</em>`;
+  }
+  return '';
+}
+
+function renderMain(id) {
+  const t = techniques[id];
+  const main = document.getElementById('mainContent');
+
+  const stepsHtml = t.steps.map(s => `<li><span class="step-num">${s.num}</span><span>${s.text}</span></li>`).join('');
+  const cardsHtml = t.cards.map((c, i) => `
+    <div class="challenge-card" id="card_${id}_${i}" onclick="flipCard(${id}, ${i})">
+      <div class="challenge-card-q">${c.q} — click to explore</div>
+      <div class="challenge-card-text">${c.front}</div>
+      <div class="challenge-card-answer">→ ${c.answer}</div>
+    </div>`).join('');
+
+  const tagsHtml = t.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+  main.innerHTML = `
+    <div class="technique-header">
+      <div class="technique-number">${t.number}</div>
+      <div class="technique-category">${t.tag}</div>
+      <div class="technique-title">${t.name}</div>
+      <div class="technique-tagline">${t.tagline}</div>
+    </div>
+    <div class="technique-body">
+      <span class="section-label">Overview</span>
+      <p class="body-text">${t.description}</p>
+
+      <span class="section-label">How to apply it</span>
+      <ul class="step-list">${stepsHtml}</ul>
+
+      <span class="section-label">In practice</span>
+      <div class="example-box">
+        <p>${t.example}<span class="example-label">${t.exampleLabel}</span></p>
+      </div>
+
+      <span class="section-label">Try it — Prompt Cards (click to reveal insight)</span>
+      <div class="challenge-grid">${cardsHtml}</div>
+
+      <span class="section-label">Interactive Exercise</span>
+      <div class="try-it">
+        <div class="try-it-prompt">${t.tryPrompt}</div>
+        <textarea id="tryInput_${id}" placeholder="Type your idea, challenge, or topic here…"></textarea>
+        <button class="try-btn" onclick="runTry(${id}, '${t.tryType}')">Apply Technique →</button>
+        <div class="try-output" id="tryOutput_${id}"></div>
+      </div>
+
+      <span class="section-label">Tags</span>
+      <div class="tag-cloud">${tagsHtml}</div>
+    </div>
+  `;
+}
+
+function flipCard(techId, cardIdx) {
+  const card = document.getElementById(`card_${techId}_${cardIdx}`);
+  card.classList.toggle('flipped');
+}
+
+function runTry(id, type) {
+  const input = document.getElementById(`tryInput_${id}`).value;
+  const output = document.getElementById(`tryOutput_${id}`);
+  output.innerHTML = generateOutput(type, input);
+  output.style.display = 'block';
+}
+
+// Init
+renderSidebar();
+renderMain(0);
+</script>
+</body>
+</html>
